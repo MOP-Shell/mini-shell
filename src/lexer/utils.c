@@ -46,22 +46,6 @@ char	*ft_str_arr_join(char **str_list, unsigned int str_count)
 	return (result);
 }
 
-char	*get_cur_folder_name(void)
-{
-	char	*result;
-	char	*full_path;
-	int		i;
-
-	full_path = getcwd(NULL, 0);
-	if (!full_path)
-		return (NULL);
-	i = (int) ft_strlen(full_path) - 1;
-	while (i >= 0 && full_path[i] != '/')
-		i--;
-	result = ft_strdup(&full_path[i + 1]);
-	safe_free(full_path);
-	return (result);
-}
 
 int	str_arr_size(char **strings)
 {
@@ -85,19 +69,16 @@ int	is_internal_field_sep(char c)
 	return (0);
 }
 
-char	*get_prompt(void)
+char *get_prompt(void)
 {
-	char	*path;
-	char	*prompt;
-	char	*username;
+    char *path = getcwd(NULL, 0);
+    char *prompt;
 
-	path = get_cur_folder_name();
-	if (!path)
-		return (ft_strdup("$"));
-	username = find_env("USER");
-	if (username)
-		prompt = ft_str_arr_join((char *[]){username, "@", path, "$ "}, 4);
-	else
-		prompt = ft_str_arr_join((char *[]){path, "$ "}, 2);
-	return (prompt);
+    if (!path)
+        return strdup("$ ");
+
+    prompt = malloc(strlen(path) + 3);
+    sprintf(prompt, "%s$ ", path);
+    free(path);
+    return prompt;
 }

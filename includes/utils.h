@@ -15,7 +15,6 @@
 
 typedef struct s_token	t_token;
 
-char	*get_cur_folder_name(void);
 char	*ft_str_arr_join(char **str_list, unsigned int str_count);
 int		skip_white_spaces(const char *str);
 int		find_char(const char *str, char looking_for);

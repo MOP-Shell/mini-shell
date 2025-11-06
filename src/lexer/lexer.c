@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   lexer.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: facetint <facetint@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/03/03 13:17:52 by facetint          #+#    #+#             */
-/*   Updated: 2024/04/02 17:23:42 by facetint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../../libft/libft.h"
 #include "../../includes/minishell.h"
 #include <stdio.h>
@@ -37,7 +25,7 @@ t_token_type	get_meta_token_type(const char *input)
 	return (UNKNOWN);
 }
 
-t_lexer_state	word_state(t_token **lexer_data, char *input, int *const i)
+void	word_state(t_token **lexer_data, char *input, int *const i)
 {
 	t_token	token;
 	int		start_i;
@@ -69,10 +57,10 @@ t_lexer_state	word_state(t_token **lexer_data, char *input, int *const i)
 	token.value = ft_substr(input, start_i, *i - start_i + 1);
 	if (ft_strlen(token.value) > 0)
 		lexer_data_append(lexer_data, lexer_data_new(token));
-	return ((t_lexer_state) delimiter_state);
+	return ;
 }
 
-t_lexer_state	operator_state_l(t_token **lexer_data,
+void	operator_state_l(t_token **lexer_data,
 	char *input, int *const i)
 {
 	int		length;
@@ -86,50 +74,47 @@ t_lexer_state	operator_state_l(t_token **lexer_data,
 		|| token.type == HEREDOC_REDIRECTION)
 		length = 2;
 	else
-		return (NULL);
+		return ;
 	*i = *i + length - 1;
 	token.value = NULL;
 	lexer_data_append(lexer_data, lexer_data_new(token));
-	return ((t_lexer_state) delimiter_state);
-}
-
-t_lexer_state	delimiter_state(t_token **lexer_data, char *input, int *const i)
-{
-	t_token		token;
-	int			skipped_spaces;
-	char		next_non_whitespace;
-
-	skipped_spaces = skip_white_spaces(&input[*i]);
-	next_non_whitespace = input[*i + skipped_spaces];
-	if (next_non_whitespace == '\0')
-		return (NULL);
-	if (skipped_spaces != 0)
-	{
-		*i = *i + skipped_spaces - 1;
-		token.value = NULL;
-		token.type = DELIMITER;
-		lexer_data_append(lexer_data, lexer_data_new(token));
-	}
-	else
-		*i = *i - 1;
-	if (is_meta_char(next_non_whitespace))
-		return ((t_lexer_state) operator_state_l);
-	return ((t_lexer_state) word_state);
+	return ;
 }
 
 t_token	*lex(char *input)
 {
 	int				i;
-	t_token			*token;
-	t_lexer_state	next_state;
-
-	next_state = (t_lexer_state) word_state;
-	token = NULL;
+	t_token			*token_list;
+	token_list = NULL;
 	i = skip_white_spaces(input);
-	while (next_state && input[i])
-	{
-		next_state = (t_lexer_state) next_state(&token, input, &i);
+	if(input[i]){
+		word_state(&token_list, input, &i);
 		i++;
 	}
-	return (token);
+	while (input[i])
+	{
+		{
+			int		skipped_spaces = skip_white_spaces(&input[i]);
+			char	next_non_whitespace = input[i + skipped_spaces];			
+			
+			if (next_non_whitespace == '\0')
+				break;
+			if (skipped_spaces != 0)
+			{
+				t_token		token;
+				i = i + skipped_spaces;
+				token.value = NULL;
+				token.type = DELIMITER;
+				lexer_data_append(&token_list, lexer_data_new(token));
+			}
+
+			if (is_meta_char(next_non_whitespace))
+				operator_state_l(&token_list, input, &i);
+			else
+				word_state(&token_list, input, &i);
+
+			i++;
+		}
+	}
+	return (token_list);
 }

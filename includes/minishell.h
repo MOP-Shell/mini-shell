@@ -12,7 +12,9 @@
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-
+# include <stdio.h>
+# include <stdlib.h>
+# include <string.h>
 # include "state_typedef.h"
 
 typedef enum e_token_type
@@ -83,12 +85,12 @@ typedef struct s_file_descriptors
 	int	*next_p;
 }	t_file_descriptors;
 
-t_lexer_state	word_state(t_token **lexer_data,
+void	word_state(t_token **lexer_data,
 					char *input, int *const i);
-t_lexer_state	operator_state_l(t_token **lexer_data,
+void	operator_state_l(t_token **lexer_data,
 					char *input, int *const i);
-t_lexer_state	delimiter_state(t_token **lexer_data,
-					char *input, int *const i);
+// t_lexer_state	delimiter_state(t_token **lexer_data,
+// 					char *input, int *const i);
 
 void			*argument_state(t_token **lexer_data, t_command *command);
 void			*operator_state_p(t_token **lexer_data, t_command *command);

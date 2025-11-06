@@ -35,8 +35,8 @@ void	handle_input(char *input)
 {
 	t_token		*lexer_data;
 	t_command	*parser_data;
-
 	lexer_data = lex(input);
+
 	if (!is_valid(lexer_data))
 		return (handle_invalid_input(lexer_data));
 	if (is_empty(lexer_data))
