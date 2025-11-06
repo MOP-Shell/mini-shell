@@ -30,7 +30,7 @@ t_list		*create_node(char *key, char *value);
 char		*find_env(char *key);
 t_list		*find_node(t_list *env, char *key);
 
-void		freef_list(t_list *lst);
+void		free_list(t_list *lst);
 // builtin
 void		builtin_env(t_list *env, int fd[2]);
 void		unset_env(char *varname);
