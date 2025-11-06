@@ -30,22 +30,15 @@ void	handle_builtin(t_command *cmd, t_file_descriptors fds)
 
 void	handle_external(t_command *cmd, t_file_descriptors fds)
 {
-	char	*path_cmd;
-	char	**envp;
 	char	**args;
-	char	*path;
 
 	if (!cmd->args[0] || cmd->args[0][skip_white_spaces(cmd->args[0])] == '\0')
 		exit(0);
 	dup2(fds.inp_fd, STDIN_FILENO);
 	dup2(fds.out_fd, STDOUT_FILENO);
 	close_fds(fds);
-	path_cmd = find_path(cmd->args[0]);
-	path = ft_unsafe_strdup(path_cmd);
-	envp = ft_unsafe_strarrdup(to_arr(*get_env()));
-	args = ft_unsafe_strarrdup(cmd->args);
-	abort_function();
-	execve(path, args, envp);
+	args = cmd->args;
+	execvp(args[0], args);
 	exit(127);
 }
 
