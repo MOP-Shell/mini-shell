@@ -76,7 +76,7 @@ char	*find_path(char *cmd)
 			{path_arr[counter], "/", cmd}, 3);
 		if (access(search_path, F_OK) != 0)
 			continue ;
-		safe_free(path_arr);
+		free(path_arr);
 		return (search_path);
 	}
 	return (path_error(cmd), NULL);

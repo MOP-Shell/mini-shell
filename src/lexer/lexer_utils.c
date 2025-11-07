@@ -67,8 +67,8 @@ void	uninit_tokens(t_token *lexical_data)
 	{
 		next = lexical_data->next;
 		if (is_word(lexical_data->type))
-			safe_free(lexical_data->value);
-		safe_free(lexical_data);
+			free(lexical_data->value);
+		free(lexical_data);
 		lexical_data = next;
 	}
 }

@@ -32,7 +32,7 @@ void	heredoc_to_fd(char *delimiter, int output_fd)
 			expand_string(&line);
 		ft_putstr_fd(line, output_fd);
 		ft_putstr_fd("\n", output_fd);
-		safe_free(line);
+		free(line);
 	}
 }
 

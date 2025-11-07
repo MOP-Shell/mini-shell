@@ -25,11 +25,11 @@ void	set_export(t_list *env, t_list *node)
 		ft_lstadd_back(get_env(), node);
 		return ;
 	}
-	safe_free(((t_entry *)existing_node->content)->key);
-	safe_free(((t_entry *)existing_node->content)->value);
-	safe_free(existing_node->content);
+	free(((t_entry *)existing_node->content)->key);
+	free(((t_entry *)existing_node->content)->value);
+	free(existing_node->content);
 	existing_node->content = node->content;
-	safe_free(node);
+	free(node);
 }
 
 void	export_env(char *format)

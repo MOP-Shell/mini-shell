@@ -15,55 +15,48 @@
 #include "../../libft/libft.h"
 #include "stdbool.h"
 #include "../../includes/env.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
 
-static bool	is_numeric(char *s)
+static int is_numeric(const char *str)
 {
-	while ((9 <= *s && *s <= 13) || *s == 32)
-		s++;
-	if (*s == 43 || *s == 45)
-		s++;
-	while (48 <= *s && *s <= 57)
-		s++;
-	while ((9 <= *s && *s <= 13) || *s == 32)
-		s++;
-	if (*s != '\0')
-		return (false);
-	return (true);
+    int i = 0;
+
+    if (!str)
+        return (0);
+    if (str[i] == '+' || str[i] == '-')
+        i++;
+    while (str[i])
+    {
+        if (!isdigit((unsigned char)str[i]))
+            return (0);
+        i++;
+    }
+    return (1);
 }
 
-void	exit_numeric_error(t_command *cmd)
+void builtin_exit(t_command *cmd)
 {
-	ft_putstr_fd("minishell: exit: ", 2);
-	ft_putstr_fd(cmd->args[1], 2);
-	ft_putstr_fd(": numeric argument required\n", 2);
-	*get_exit_status() = 255;
-}
+    int exit_code = 0;
 
-void	builtin_exit(t_command *cmd)
-{
-	bool	status;
-	int		exit_status;
-
-	exit_status = 0;
-	if (!(cmd->args[1]))
-	{
-		abort_function();
-		exit(EXIT_SUCCESS);
-	}
-	status = is_numeric((cmd->args[1]));
-	if (status == false)
-	{
-		exit_numeric_error(cmd);
-		exit_status = 255;
-	}
-	else if (!cmd->args[2] && status == true)
-		exit_status = ft_atoi((cmd->args[1]));
-	else if (cmd->args[2])
-	{
-		ft_putstr_fd("minishell: exit: too many arguments\n", 2);
-		*get_exit_status() = 1;
-		return ;
-	}
-	*get_exit_status() = exit_status;
-	exit(exit_status % 256);
+    printf("exit\n");
+    if (cmd->args[1])
+    {
+        if (!is_numeric(cmd->args[1]))
+        {
+            fprintf(stderr, "minishell: exit: %s: numeric argument required\n", cmd->args[1]);
+            exit_code = 2;
+        }
+        else if (cmd->args[2])
+        {
+            fprintf(stderr, "minishell: exit: too many arguments\n");
+            return ; // Do NOT exit yet
+        }
+        else
+            exit_code = atoi(cmd->args[1]);
+    }
+    // Free all shell resources if needed
+    // free_all_data();  <-- implement this to free memory, close fds, etc.
+    exit(exit_code);
 }

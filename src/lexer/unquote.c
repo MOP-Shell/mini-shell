@@ -67,14 +67,14 @@ void	unquote(t_token *lexer_data)
 		{
 			unquoted_value = ft_substr(lexer_data->value, 1,
 					ft_strlen(lexer_data->value) - 2);
-			safe_free(lexer_data->value);
+			free(lexer_data->value);
 			lexer_data->value = unquoted_value;
 		}
 		if (lexer_data->type == UNQUOTED_WORD
 			|| lexer_data->type == DOUBLE_QUOTED_WORD)
 		{
 			unquoted_value = escaped_strdup(lexer_data->value);
-			safe_free(lexer_data->value);
+			free(lexer_data->value);
 			lexer_data->value = unquoted_value;
 		}
 		lexer_data = lexer_data->next;

@@ -52,5 +52,6 @@ void	handle_input(char *input)
 	g_signal_type = RUNNING_COMMANDS;
 	uninit_tokens(lexer_data);
 	execute(parser_data);
+	free_command_list(parser_data);
 	g_signal_type = PROMPT;
 }

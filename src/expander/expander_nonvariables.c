@@ -35,7 +35,7 @@ char	*replace_string(char *input, int p_start, int p_len, char *replacement)
 		result = ft_str_arr_join((char *[]){head, tail}, 2);
 	else
 		result = ft_str_arr_join((char *[]){head, replacement, tail}, 3);
-	safe_free(head);
-	safe_free(tail);
+	free(head);
+	free(tail);
 	return (result);
 }

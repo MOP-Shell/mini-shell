@@ -34,8 +34,8 @@ int	expand_variable(char **input, int index)
 	str_len = (int) ft_strlen(str);
 	new = replace_string(str, index, varname_len, find_env(varname));
 	*input = new;
-	safe_free(varname);
-	safe_free(str);
+	free(varname);
+	free(str);
 	return (index + varname_len + (int) ft_strlen(new) - str_len);
 }
 
@@ -48,7 +48,7 @@ int	expand_exit_status(char **input, int index)
 	input_len = (int) ft_strlen(*input);
 	exit_status = *get_exit_status();
 	new = replace_string(*input, index, 1, ft_itoa(exit_status));
-	safe_free(*input);
+	free(*input);
 	*input = new;
 	return (index + 1 + ((int) ft_strlen(new)) - input_len);
 }

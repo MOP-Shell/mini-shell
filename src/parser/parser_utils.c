@@ -26,7 +26,7 @@ void	join_all_composed_words(t_token **cur_token, char **string_ptr)
 	{
 		new_name = ft_strjoin(*string_ptr, lexer_data->value);
 		if (*string_ptr)
-			safe_free(*string_ptr);
+			free(*string_ptr);
 		*string_ptr = new_name;
 		lexer_data = lexer_data->next;
 	}

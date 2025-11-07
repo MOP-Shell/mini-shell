@@ -23,5 +23,5 @@ void	builtin_pwd(t_command *cmd)
 	path = safe_malloc(sizeof(char) * 4097);
 	getcwd(path, 4097);
 	printf("%s\n", path);
-	safe_free(path);
+	free(path);
 }

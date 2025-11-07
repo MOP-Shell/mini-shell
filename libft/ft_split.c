@@ -47,10 +47,10 @@ char	**free_all(char **result)
 	i = 0;
 	while (result[i])
 	{
-		safe_free(result[i]);
+		free(result[i]);
 		i++;
 	}
-	safe_free(result);
+	free(result);
 	return (NULL);
 }
 

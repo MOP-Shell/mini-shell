@@ -67,10 +67,10 @@ void	unset_env(char *varname)
 				prev->next = cur->next;
 			else
 				*get_env() = cur->next;
-			safe_free(((t_entry *)cur->content)->key);
-			safe_free(((t_entry *)cur->content)->value);
-			safe_free(cur->content);
-			safe_free(cur);
+			free(((t_entry *)cur->content)->key);
+			free(((t_entry *)cur->content)->value);
+			free(cur->content);
+			free(cur);
 			return ;
 		}
 		prev = cur;

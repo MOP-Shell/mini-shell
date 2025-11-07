@@ -17,84 +17,49 @@
 #include "../../includes/env.h"
 #include <stdlib.h>
 
-void	change_old(char *str)
+void builtin_cd(t_command *cmd)
 {
-	t_list	*env;
-	t_entry	*node;
+    static char prev_dir[1024] = {0}; // Stores previous directory for "cd -"
+    char curr_dir[1024];
+    char *target_dir = NULL;
 
-	env = *get_env();
-	while (env)
-	{
-		node = env->content;
-		if (!ft_strcmp(node->key, "OLDPWD"))
-		{
-			safe_free(node->value);
-			node->value = str;
-			break ;
-		}
-		env = env->next;
-	}
-}
+    // Get current directory before changing
+    if (!getcwd(curr_dir, sizeof(curr_dir)))
+    {
+        perror("minishell: cd: getcwd");
+        return;
+    }
 
-void	change_pwd(t_command *cmd)
-{
-	t_list	*env;
-	t_entry	*node;
+    // Determine target directory
+    if (!cmd->args[1]) // no argument -> go to root
+        target_dir = "/";
+    else if (strcmp(cmd->args[1], "-") == 0)
+    {
+        if (prev_dir[0] == '\0')
+        {
+            fprintf(stderr, "minishell: cd: no previous directory\n");
+            return;
+        }
+        target_dir = prev_dir;
+        printf("%s\n", prev_dir); // show path like bash does
+    }
+    else
+        target_dir = cmd->args[1];
 
-	env = *get_env();
-	while (env)
-	{
-		node = env->content;
-		if (!ft_strcmp(node->key, "PWD") && (!cmd->args[1]))
-			node->value = ft_unsafe_strdup(find_env("HOME"));
-		else if (!ft_strcmp(node->key, "PWD"))
-		{
-			node->value = getcwd(NULL, 0);
-			break ;
-		}
-		env = env->next;
-	}
-}
+    // Try changing directory
+    if (chdir(target_dir) != 0)
+    {
+        perror("minishell: cd");
+        return;
+    }
 
-void	execute_cd(char *str, t_command *cmd)
-{
-	char	*get_home;
+    // Update prev_dir for next "cd -"
+    strncpy(prev_dir, curr_dir, sizeof(prev_dir) - 1);
+    prev_dir[sizeof(prev_dir) - 1] = '\0';
 
-	change_old(str);
-	chdir(find_env("HOME"));
-	perror("chdir");
-	get_home = find_env("HOME");
-	if (!get_home)
-	{
-		ft_putstr_fd("cd: HOME not set\n", 2);
-		*get_exit_status() = 1;
-		return ;
-	}
-	change_pwd(cmd);
-	*get_exit_status() = 0;
-}
-
-void	builtin_cd(t_command *cmd)
-{
-	char	*str;
-
-	str = getcwd(NULL, 0);
-	if (cmd->args[1])
-	{
-		if (chdir(cmd->args[1]) == 0)
-		{
-			change_old(str);
-			change_pwd(cmd);
-			*get_exit_status() = 0;
-		}
-		else
-		{
-			if (str)
-				free(str);
-			*get_exit_status() = 1;
-			perror("cd");
-		}
-	}
-	else
-		execute_cd(str, cmd);
+    // Show new directory (optional)
+    if (getcwd(curr_dir, sizeof(curr_dir)))
+        printf("%s\n", curr_dir);
+    else
+        perror("minishell: cd: getcwd");
 }

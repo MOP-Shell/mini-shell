@@ -138,6 +138,8 @@ void			handle_memory_error(void);
 int				is_valid(t_token *lexer_data);
 
 // utils
+void free_command_list(t_command *cmd);
+void print_command_list(t_command *cmds);
 char			*ft_str_arr_join(char **str_list, unsigned int str_count);
 char			*ft_unsafe_strdup(const char *str);
 
