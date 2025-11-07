@@ -1,21 +1,8 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   heredoc.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: facetint <facetint@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/03/28 15:58:39 by facetint          #+#    #+#             */
-/*   Updated: 2024/04/01 11:39:07 by facetint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include <stdio.h>
 #include <sys/wait.h>
 #include "../../includes/minishell.h"
 #include "../../libft/libft.h"
 #include <readline/readline.h>
-#include "../../memory-allocator/allocator.h"
 
 void	heredoc_to_fd(char *delimiter, int output_fd)
 {
@@ -60,7 +47,7 @@ int	read_heredoc_input(char *delimiter)
 		close(pipe_fd[0]);
 		g_signal_type = IN_HEREDOC;
 		heredoc_to_fd(delimiter, pipe_fd[1]);
-		abort_function();
+		// abort_function();
 		exit(0);
 	}
 	close(pipe_fd[1]);

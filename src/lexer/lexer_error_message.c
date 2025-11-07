@@ -1,20 +1,7 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   lexer_error_message.c                              :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: facetint <facetint@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/03/29 17:18:11 by facetint          #+#    #+#             */
-/*   Updated: 2024/04/02 17:35:17 by facetint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../../includes/minishell.h"
 #include "../../libft/libft.h"
 #include "../../includes/utils.h"
 #include "../../includes/char_classification.h"
-#include "../../memory-allocator/allocator.h"
 #include "../../includes/env.h"
 
 void	unexpected_token_error(t_token *token)

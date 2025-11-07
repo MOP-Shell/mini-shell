@@ -1,21 +1,8 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: facetint <facetint@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/03/03 13:18:44 by facetint          #+#    #+#             */
-/*   Updated: 2024/04/01 15:42:48 by facetint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../../includes/minishell.h"
 #include "../../libft/libft.h"
 #include "../../includes/utils.h"
 #include "limits.h"
 #include "../../includes/char_classification.h"
-#include "../../memory-allocator/allocator.h"
 #include "../../includes/env.h"
 
 char	*ft_str_arr_join(char **str_list, unsigned int str_count)
@@ -59,15 +46,15 @@ int	str_arr_size(char **strings)
 	return (i);
 }
 
-int	is_internal_field_sep(char c)
-{
-	char *ifs = find_env("IFS");
-	if (!ifs)
-		return (0);
-	if (ft_strchr(ifs, c))
-		return (1);
-	return (0);
-}
+// int	is_internal_field_sep(char c)
+// {
+// 	char *ifs = find_env("IFS");
+// 	if (!ifs)
+// 		return (0);
+// 	if (ft_strchr(ifs, c))
+// 		return (1);
+// 	return (0);
+// }
 
 char *get_prompt(void)
 {

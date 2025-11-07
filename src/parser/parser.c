@@ -1,7 +1,6 @@
 #include "../../libft/libft.h"
 #include "../../includes/minishell.h"
 #include "../../includes/utils.h"
-#include "../../memory-allocator/allocator.h"
 
 void	init_command(t_token *lexer_data, t_command **command, t_command *prev)
 {

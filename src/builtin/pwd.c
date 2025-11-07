@@ -1,7 +1,6 @@
 #include "../../includes/minishell.h"
 #include <unistd.h>
 #include <stdio.h>
-#include "../../memory-allocator/allocator.h"
 
 void	builtin_pwd(t_command *cmd)
 {

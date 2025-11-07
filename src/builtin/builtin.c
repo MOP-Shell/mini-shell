@@ -38,3 +38,15 @@ void	execute_builtin(t_command *cmd, int fd[2])
 	// else if (ft_strcmp(cmd->args[0], "unset") == 0)
 	// 	builtin_unset(cmd, fd);
 }
+
+int	ft_strcmp(char *s1, char *s2)
+{
+	int	counter;
+
+	if (!s1 || !s2)
+		return (1);
+	counter = 0;
+	while (s1[counter] && s1[counter] == s2[counter])
+		counter++;
+	return (s1[counter] - s2[counter]);
+}

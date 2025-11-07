@@ -1,17 +1,4 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   lexer_utils.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: hamza <hamza@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/03/03 13:17:50 by facetint          #+#    #+#             */
-/*   Updated: 2024/03/31 06:16:03 by hamza            ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../../includes/minishell.h"
-#include "../../memory-allocator/allocator.h"
 #include <stdlib.h>
 
 t_token	*get_last_lexer_data(t_token *token)

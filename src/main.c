@@ -3,7 +3,6 @@
 #include <readline/history.h>
 #include "../libft/libft.h"
 #include "../includes/minishell.h"
-#include "../memory-allocator/allocator.h"
 #include "../includes/env.h"
 
 

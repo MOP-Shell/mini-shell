@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include "../../includes/minishell.h"
 #include "../../libft/libft.h"
-#include "../../memory-allocator/allocator.h"
 #include "../../includes/env.h"
 #include <stdlib.h>
 

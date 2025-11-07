@@ -1,21 +1,8 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   execute.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: facetint <facetint@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/02/17 17:34:07 by facetint          #+#    #+#             */
-/*   Updated: 2024/04/02 17:35:15 by facetint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include <unistd.h>
 #include <sys/wait.h>
 #include "../../includes/minishell.h"
 #include "../../includes/env.h"
 #include "../../includes/utils.h"
-#include "../../memory-allocator/allocator.h"
 
 void	handle_builtin(t_command *cmd, t_file_descriptors fds)
 {
