@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "../memory-allocator/allocator.h"
 
 t_list	*ft_lstnew(void *content)
 {

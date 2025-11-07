@@ -43,7 +43,8 @@ testifs: $(TEST_PATH) $(NAME)
 
 
 $(LIBFT_PATH):
-	@make bonus -C $(LIBFT_DIR) FLAGS="$(FLAGS)"
+	@make bonus -C $(LIBFT_DIR) CFLAGS="$(FLAGS)"
+
 
 $(NAME): $(LIBFT_PATH) $(MINISHELL_OBJECTS)
 	@$(CC) $(FLAGS) -o $(NAME) $(MINISHELL_OBJECTS) $(LIBFT_PATH)

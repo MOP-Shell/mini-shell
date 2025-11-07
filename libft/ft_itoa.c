@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "../memory-allocator/allocator.h"
 
 int	digits(unsigned int n)
 {

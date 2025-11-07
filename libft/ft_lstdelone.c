@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "../memory-allocator/allocator.h"
 
 void	ft_lstdelone(t_list *lst, void (*del)(void *))
 {
