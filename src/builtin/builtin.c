@@ -11,6 +11,8 @@ int	isbuiltin(char *cmd)
 		return (1);
 	if (ft_strcmp(cmd, "cd") == 0)
 		return (1);
+	if (ft_strcmp(cmd, "skipchar") == 0)
+		return (1);
 	return (0);
 }
 
@@ -24,6 +26,8 @@ void	execute_builtin(t_command *cmd, int fd[2])
 		builtin_pwd(cmd);
 	else if (ft_strcmp(cmd->args[0], "cd") == 0)
 		builtin_cd(cmd);
+	else if (ft_strcmp(cmd->args[0], "skipchar") == 0)   //custom command
+		builtin_skipchar(cmd, fd);  
 }
 
 int	ft_strcmp(char *s1, char *s2)

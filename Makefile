@@ -7,8 +7,8 @@ CC = gcc
 
 FLAGS = -g -Wall -Wextra -Werror -fsanitize=address  -I/opt/homebrew/opt/readline/include -L/opt/homebrew/opt/readline/lib -lreadline  -Wno-unused-command-line-argument #-fsanitize=address
 
-SOURCES = src/execute/execute_utils.c src/builtin/cd.c src/builtin/exit.c  \
- src/builtin/pwd.c src/builtin/echo.c src/builtin/builtin.c \
+SOURCES = src/execute/execute_utils.c src/builtin/cd.c src/builtin/exit.c \
+ src/builtin/pwd.c src/builtin/echo.c src/builtin/builtin.c src/builtin/skipchar.c \
  src/lexer/utils.c src/handler.c \
  src/lexer/lexer.c src/lexer/unquote.c src/lexer/lexer_utils.c src/execute/execute.c \
  src/lexer/lexer_error_message.c src/lexer/is_valid.c src/execute/error_message.c src/execute/fd_utils.c \

@@ -125,7 +125,8 @@ int				isbuiltin(char *cmd);
 void			builtin_exit(t_command *cmd);
 void			builtin_echo(t_command *cmd, int fd[2]);
 void			builtin_pwd(t_command *cmd);
-void			builtin_export(t_command *cmd, int fd[2]);
+void            builtin_skipchar(t_command *cmd, int fd[2]);
+void			builtin_export(t_command *cmd, int fd[2]);  // builtin command
 void			export_env(char *format);
 void			builtin_unset(t_command *cmd, int fd[2]);
 int				should_run_in_child(t_command *cmd);
@@ -134,6 +135,7 @@ void			builtin_cd(t_command *cmd);
 void			execute_cd(char *str, t_command *cmd);
 void			change_pwd(t_command *cmd);
 void			change_old(char *str);
+
 
 // heredocs and redirections
 int				read_heredoc_input(char *delimiter);
