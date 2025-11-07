@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include "../../libft/libft.h"
 #include "stdbool.h"
-#include "../../includes/env.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>

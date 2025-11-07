@@ -2,7 +2,6 @@
 #include <unistd.h>
 #include <sys/wait.h>
 #include "../../libft/libft.h"
-#include "../../includes/env.h"
 #include "../../includes/utils.h"
 #include <sys/stat.h>
 

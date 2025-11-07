@@ -3,7 +3,6 @@
 #include <readline/history.h>
 #include "../libft/libft.h"
 #include "../includes/minishell.h"
-#include "../includes/env.h"
 
 
 int	main(int ac, char **av, char **envp)

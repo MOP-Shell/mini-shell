@@ -3,7 +3,6 @@
 #include "../../includes/utils.h"
 #include "limits.h"
 #include "../../includes/char_classification.h"
-#include "../../includes/env.h"
 
 char	*ft_str_arr_join(char **str_list, unsigned int str_count)
 {

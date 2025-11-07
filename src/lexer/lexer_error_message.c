@@ -2,7 +2,6 @@
 #include "../../libft/libft.h"
 #include "../../includes/utils.h"
 #include "../../includes/char_classification.h"
-#include "../../includes/env.h"
 
 void	unexpected_token_error(t_token *token)
 {

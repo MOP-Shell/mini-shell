@@ -1,7 +1,6 @@
 #include <unistd.h>
 #include <sys/wait.h>
 #include "../../includes/minishell.h"
-#include "../../includes/env.h"
 #include "../../includes/utils.h"
 
 void	handle_builtin(t_command *cmd, t_file_descriptors fds)
