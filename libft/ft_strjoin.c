@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "../memory-allocator/allocator.h"
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {

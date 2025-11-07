@@ -26,10 +26,18 @@ void	heredoc_to_fd(char *delimiter, int output_fd)
 		line = readline("> ");
 		if (!line || ft_strcmp(line, delimiter) == 0)
 			break ;
+
 		if (!*line)
+		{
+			free(line);
 			line = ft_strdup("\n");
-		else
-			expand_string(&line);
+			if (!line)
+			{
+				perror("malloc");
+				break;
+			}
+		}
+
 		ft_putstr_fd(line, output_fd);
 		ft_putstr_fd("\n", output_fd);
 		free(line);

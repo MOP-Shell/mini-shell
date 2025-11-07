@@ -112,15 +112,15 @@ int				is_there_lack_of_word(t_token *token);
 int				validate_pipes(t_token *token);
 void			handle_invalid_input(t_token *lexer_data);
 
-// expander
-void			expand(t_token **head);
-void			internal_field_split(t_token **token, t_token**next_token_ptr);
-void			expand_string(char **string);
-char			*replace_string(char *input, int p_start,
-					int p_len, char *replacement);
-int				is_nameless_variable(t_token *token);
-void			expand_token(t_token *token, t_token **head,
-					t_token **token_ptr, t_token **prev_ptr, t_token**next_token);
+// // expander
+// void			expand(t_token **head);
+// void			internal_field_split(t_token **token, t_token**next_token_ptr);
+// void			expand_string(char **string);
+// char			*replace_string(char *input, int p_start,
+// 					int p_len, char *replacement);
+// int				is_nameless_variable(t_token *token);
+// void			expand_token(t_token *token, t_token **head,
+// 					t_token **token_ptr, t_token **prev_ptr, t_token**next_token);
 
 // parser
 t_command		*parse(t_token *lexer_data);

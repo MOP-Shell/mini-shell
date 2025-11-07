@@ -43,16 +43,16 @@ void	free_list(t_list *lst)
 		lst = tmp;
 		tmp = tmp->next;
 		env = lst->content;
-		safe_free(env->key);
-		safe_free(env->value);
-		safe_free(env);
-		safe_free(lst);
+		free(env->key);
+		free(env->value);
+		free(env);
+		free(lst);
 	}
 }
 
 void	abort_function(void)
 {
-	free_memory();
+	// free_memory();
 }
 
 int	ft_strcmp(char *s1, char *s2)

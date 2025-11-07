@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "../memory-allocator/allocator.h"
 
 char	*ft_strdup(const char *str)
 {

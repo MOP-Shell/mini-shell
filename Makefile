@@ -7,16 +7,15 @@ CC = gcc
 
 FLAGS = -g -Wall -Wextra -Werror -fsanitize=address  -I/opt/homebrew/opt/readline/include -L/opt/homebrew/opt/readline/lib -lreadline  -Wno-unused-command-line-argument #-fsanitize=address
 
-MEMORY_ALLOCATOR_SOURCES = memory-allocator/aborter.c memory-allocator/allocator.c
 SOURCES = src/execute/execute_utils.c src/builtin/cd.c src/builtin/exit.c src/builtin/export.c src/builtin/export_utils.c \
- src/builtin/env.c src/builtin/pwd.c src/builtin/echo.c src/builtin/builtin.c src/builtin/unset.c src/expander/expander_nonvariables.c \
+ src/builtin/env.c src/builtin/pwd.c src/builtin/echo.c src/builtin/builtin.c src/builtin/unset.c \
  src/env/env_utils.c src/lexer/utils.c src/handler.c src/env/env.c\
  src/lexer/lexer.c src/lexer/unquote.c src/lexer/lexer_utils.c src/execute/execute.c \
  src/lexer/lexer_error_message.c src/lexer/is_valid.c src/execute/error_message.c src/execute/fd_utils.c \
  src/parser/parser.c src/parser/parser_utils.c src/execute/heredoc.c \
- src/expander/expander.c src/lexer/syntax_analyzer.c src/signal.c $(MEMORY_ALLOCATOR_SOURCES) \
+ src/lexer/syntax_analyzer.c src/signal.c \
  src/redirections/redirections.c src/env/global_env.c src/utils/print_command_list.c src/utils/free_command_list.c src/utils/unsafe_utils.c src/utils/char_classification.c src/utils/string_utils.c \
- src/utils/quote_classification.c src/expander/expander_2.c
+ src/utils/quote_classification.c
 
 MINISHELL_SOURCES = src/main.c $(SOURCES)
 MINISHELL_OBJECTS = $(MINISHELL_SOURCES:.c=.o)
