@@ -45,16 +45,6 @@ int	str_arr_size(char **strings)
 	return (i);
 }
 
-// int	is_internal_field_sep(char c)
-// {
-// 	char *ifs = find_env("IFS");
-// 	if (!ifs)
-// 		return (0);
-// 	if (ft_strchr(ifs, c))
-// 		return (1);
-// 	return (0);
-// }
-
 char *get_prompt(void)
 {
     char *path = getcwd(NULL, 0);

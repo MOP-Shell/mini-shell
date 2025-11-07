@@ -47,7 +47,6 @@ int	read_heredoc_input(char *delimiter)
 		close(pipe_fd[0]);
 		g_signal_type = IN_HEREDOC;
 		heredoc_to_fd(delimiter, pipe_fd[1]);
-		// abort_function();
 		exit(0);
 	}
 	close(pipe_fd[1]);

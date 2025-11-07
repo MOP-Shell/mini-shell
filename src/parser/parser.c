@@ -91,7 +91,6 @@ t_command *parse(t_token *lexer_data)
 
 		else
 			cur_token = cur_token->next;
-		// print_command_list(head);
 	}
 
 	return (head);

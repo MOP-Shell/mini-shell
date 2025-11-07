@@ -20,7 +20,6 @@ int	main(int ac, char **av, char **envp)
 		g_signal_type = PROMPT;
 		prompt = get_prompt();
 		input = readline(prompt);
-		// printf("Input: %s\n", input);
 		free(prompt);
 		if (!input)
 			exit(0);
