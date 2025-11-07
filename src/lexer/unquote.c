@@ -39,7 +39,7 @@ char	*escaped_strdup(char *str)
 	int				length;
 
 	length = (int) ft_strlen(str) - count_escapes(str);
-	result = safe_malloc(length + 1);
+	result = malloc(length + 1);
 	i = 0;
 	j = 0;
 	while (str[i])

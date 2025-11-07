@@ -19,7 +19,7 @@ char	*ft_strdup(const char *str)
 	size_t	size;
 
 	size = ft_strlen(str) + 1;
-	res = safe_malloc(sizeof(char) * size);
+	res = malloc(sizeof(char) * size);
 	if (!res)
 		return (NULL);
 	ft_strlcpy(res, str, size);

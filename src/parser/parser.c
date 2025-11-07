@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parser.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: facetint <facetint@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/03/03 13:18:28 by facetint          #+#    #+#             */
-/*   Updated: 2024/04/01 15:43:20 by facetint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../../libft/libft.h"
 #include "../../includes/minishell.h"
 #include "../../includes/utils.h"
@@ -44,32 +32,6 @@ void	init_command(t_token *lexer_data, t_command **command, t_command *prev)
 	(*command)->output = 0;
 }
 
-// t_command	*parse(t_token *lexer_data)
-// {
-// 	t_command		*cur_cmd;
-// 	t_parser_state	next_state;
-// 	t_command		*result;
-// 	t_token			*cur_token;
-
-// 	cur_token = lexer_data;
-// 	init_command(lexer_data, &cur_cmd, NULL);
-// 	result = cur_cmd;
-// 	while (1)
-// 	{
-// 		next_state = decide_next_state(&cur_token);
-// 		if (next_state == NULL)
-// 			break ;
-// 		next_state(&cur_token, cur_cmd);
-// 		if (cur_token && cur_token->type == PIPE)
-// 		{
-// 			cur_token = cur_token->next;
-// 			init_command(cur_token, &cur_cmd->next, cur_cmd);
-// 			cur_cmd = cur_cmd->next;
-// 		}
-// 	}
-// 	print_command_list(result);
-// 	return (result);
-// }
 static void handle_word(t_token **cur_token, t_command *cur_cmd)
 {
 	int arg_index = str_arr_size(cur_cmd->args);
@@ -79,9 +41,6 @@ static void handle_word(t_token **cur_token, t_command *cur_cmd)
 	*cur_token = (*cur_token)->next;
 }
 
-/* ============================================================
-   Helper: Add redirection to current command
-   ============================================================ */
 static void handle_redirection(t_token **cur_token, t_command *cur_cmd)
 {
 	t_redirection new_redir;
@@ -98,35 +57,6 @@ static void handle_redirection(t_token **cur_token, t_command *cur_cmd)
 	*cur_token = (*cur_token)->next;
 }
 
-/* ============================================================
-   Helper: Handle pipe — start new command and link it
-   ============================================================ */
-// static t_command *handle_pipe(t_token **cur_token, t_command *cur_cmd)
-// {
-// 	t_command *new_cmd;
-
-// 	*cur_token = (*cur_token)->next; // move past the pipe
-// 	if (!*cur_token)
-// 		return (cur_cmd);
-
-// 	init_command(*cur_token, &cur_cmd->next, cur_cmd);
-// 	new_cmd = cur_cmd->next;
-// 	return (new_cmd);
-// }
-
-/* ============================================================
-   Helper: Skip delimiters and unknown tokens
-   ============================================================ */
-// static void skip_ignored_tokens(t_token **cur_token)
-// {
-// 	while (*cur_token && ((*cur_token)->type == DELIMITER
-// 		|| (*cur_token)->type == UNKNOWN))
-// 		*cur_token = (*cur_token)->next;
-// }
-
-/* ============================================================
-   Main parser: constructs a linked list of t_command
-   ============================================================ */
 t_command *parse(t_token *lexer_data)
 {
 	

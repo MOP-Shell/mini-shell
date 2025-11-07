@@ -56,28 +56,28 @@ char	*handle_executable_file(char *path)
 	exit(127);
 }
 
-char	*find_path(char *cmd)
-{
-	char		*path;
-	char		**path_arr;
-	char		*search_path;
-	int			counter;
+// char	*find_path(char *cmd)
+// {
+// 	char		*path;
+// 	char		**path_arr;
+// 	char		*search_path;
+// 	int			counter;
 
-	if (is_path(cmd))
-		return (handle_executable_file(cmd));
-	path = find_env("PATH");
-	if (!path)
-		return (path_error(cmd), NULL);
-	path_arr = ft_split(path, ':');
-	counter = -1;
-	while (path_arr[++counter])
-	{
-		search_path = ft_str_arr_join((char *[])
-			{path_arr[counter], "/", cmd}, 3);
-		if (access(search_path, F_OK) != 0)
-			continue ;
-		free(path_arr);
-		return (search_path);
-	}
-	return (path_error(cmd), NULL);
-}
+// 	if (is_path(cmd))
+// 		return (handle_executable_file(cmd));
+// 	path = find_env("PATH");
+// 	if (!path)
+// 		return (path_error(cmd), NULL);
+// 	path_arr = ft_split(path, ':');
+// 	counter = -1;
+// 	while (path_arr[++counter])
+// 	{
+// 		search_path = ft_str_arr_join((char *[])
+// 			{path_arr[counter], "/", cmd}, 3);
+// 		if (access(search_path, F_OK) != 0)
+// 			continue ;
+// 		free(path_arr);
+// 		return (search_path);
+// 	}
+// 	return (path_error(cmd), NULL);
+// }

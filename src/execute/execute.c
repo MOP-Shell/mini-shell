@@ -94,11 +94,16 @@ void	execute(t_command *cur)
 	next_p = NULL;
 	while (cur)
 	{
-		close_pipe(prev_p);
+		if (prev_p)
+		{
+			close_pipe(prev_p);
+			free(prev_p);
+			prev_p = NULL;
+		}
 		prev_p = next_p;
 		if (cur->next)
 		{
-			next_p = safe_malloc(sizeof(int) * 2);
+			next_p = malloc(sizeof(int) * 2);
 			pipe(next_p);
 		}
 		else
@@ -107,6 +112,10 @@ void	execute(t_command *cur)
 		latest = cur;
 		cur = cur->next;
 	}
-	close_pipe(prev_p);
+	if (prev_p)
+	{
+		close_pipe(prev_p);
+		free(prev_p);
+	}
 	wait_children(latest);
 }

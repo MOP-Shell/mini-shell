@@ -25,7 +25,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	if (!s2)
 		return (ft_strdup(s1));
 	size = ft_strlen(s1) + ft_strlen(s2) + 1;
-	string = safe_malloc(sizeof(char) * size);
+	string = malloc(sizeof(char) * size);
 	if (!string)
 		return (NULL);
 	ft_strlcpy(string, s1, size);

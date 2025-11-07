@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   pwd.c                                              :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: facetint <facetint@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/03/02 13:41:06 by facetint          #+#    #+#             */
-/*   Updated: 2024/03/28 17:25:28 by facetint         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../../includes/minishell.h"
 #include <unistd.h>
 #include <stdio.h>
@@ -20,8 +8,18 @@ void	builtin_pwd(t_command *cmd)
 	char	*path;
 
 	(void)cmd;
-	path = safe_malloc(sizeof(char) * 4097);
-	getcwd(path, 4097);
+	path = malloc(sizeof(char) * 4097);
+	if (!path)
+	{
+		perror("malloc");
+		return;
+	}
+	if (!getcwd(path, 4097))
+	{
+		perror("getcwd");
+		free(path);
+		return;
+	}
 	printf("%s\n", path);
 	free(path);
 }

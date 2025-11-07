@@ -25,7 +25,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		return (ft_strdup(""));
 	if (len > ft_strlen(s + start))
 		i = ft_strlen(s + start);
-	result = (char *) safe_malloc(sizeof(char) * (i + 1));
+	result = (char *) malloc(sizeof(char) * (i + 1));
 	if (!result)
 		return (NULL);
 	ft_strlcpy(result, s + start, i + 1);

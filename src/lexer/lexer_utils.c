@@ -27,7 +27,7 @@ t_token	*lexer_data_new(t_token token)
 {
 	t_token	*data;
 
-	data = safe_malloc(sizeof(t_token));
+	data = malloc(sizeof(t_token));
 	*data = token;
 	data->next = NULL;
 	return (data);

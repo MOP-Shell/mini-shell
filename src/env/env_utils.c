@@ -19,12 +19,12 @@ t_list	*create_node(char *key, char *value)
 	t_entry	*node;
 	t_list	*lst;
 
-	node = safe_malloc(sizeof(t_entry));
+	node = malloc(sizeof(t_entry));
 	if (!node)
 		return (NULL);
 	node->key = key;
 	node->value = value;
-	lst = (t_list *) safe_malloc(sizeof(t_list));
+	lst = (t_list *) malloc(sizeof(t_list));
 	if (!lst)
 		return (NULL);
 	lst -> content = node;

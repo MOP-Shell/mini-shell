@@ -44,7 +44,7 @@ void	handle_input(char *input)
 	if (are_quotes_valid(lexer_data) == 0)
 		return (handle_invalid_input(lexer_data));
 	unquote(lexer_data);
-	expand(&lexer_data);
+	// expand(&lexer_data);
 	if (!is_valid(lexer_data))
 		return (handle_invalid_input(lexer_data));
 	parser_data = parse(lexer_data);

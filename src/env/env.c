@@ -85,7 +85,7 @@ char	**to_arr(t_list *lst)
 		ret_val[0] = NULL;
 	}
 	i = ft_lstsize(lst);
-	ret_val = safe_malloc(sizeof(char *) * (i + 1));
+	ret_val = malloc(sizeof(char *) * (i + 1));
 	ret_val[i] = 0;
 	tmp = lst;
 	i = 0;

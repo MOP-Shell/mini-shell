@@ -27,7 +27,7 @@ char	*ft_unsafe_strdup(const char *str)
 }
 
 /*
- * this function is the standard substr function but it does not use safe_malloc.
+ * this function is the standard substr function but it does not use malloc.
  */
 char	*ft_unsafe_substr(char const *s, unsigned int start, size_t len)
 {

@@ -49,7 +49,7 @@ char	*ft_itoa(int n)
 		n = -n;
 	}
 	len = digits(n) + is_negative;
-	result = (char *) safe_malloc(sizeof(char) * (len + 1));
+	result = (char *) malloc(sizeof(char) * (len + 1));
 	if (!result)
 		return (NULL);
 	if (is_negative)
