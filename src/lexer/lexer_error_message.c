@@ -24,6 +24,5 @@ void	handle_invalid_input(t_token *lexical_data)
 void	handle_memory_error(void)
 {
 	ft_putstr_fd("Insufficent memory! Minishell aborting...", 2);
-	// free_list(*get_env());
 	exit(1);
 }

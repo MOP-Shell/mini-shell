@@ -1,4 +1,4 @@
-#include "../../includes/minishell.h"  // or your header where t_command, t_redirection are defined
+#include "../../includes/minishell.h" 
 #include <stdio.h>
 
 static void print_redirections(t_redirection *redirs)

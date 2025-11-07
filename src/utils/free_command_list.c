@@ -1,5 +1,5 @@
 #include <stdlib.h>
-#include "../../includes/minishell.h"   // or wherever t_command and t_redirection are defined
+#include "../../includes/minishell.h"  
 
 void free_redirections(t_redirection *r)
 {
@@ -20,7 +20,7 @@ void free_command_list(t_command *cmd)
         tmp = cmd;
         cmd = cmd->next;
 
-        // Free args
+        
         if (tmp->args)
         {
             for (i = 0; tmp->args[i]; i++)
@@ -28,7 +28,6 @@ void free_command_list(t_command *cmd)
             free(tmp->args);
         }
 
-        // Free redirections (if allocated)
         if (tmp->redirections)
             free_redirections(tmp->redirections);
 
