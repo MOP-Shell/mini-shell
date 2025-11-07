@@ -10,7 +10,7 @@ void	handle_builtin(t_command *cmd, t_file_descriptors fds)
 		execute_builtin(cmd, (int []){fds.inp_fd, fds.out_fd});
 		close_fds(fds);
 	}
-	if (should_run_in_child(cmd))
+	if (cmd->prev || cmd->next || !isbuiltin(cmd->args[0]))
 		exit(0);
 }
 
@@ -33,10 +33,14 @@ void	handle_command(t_command *cmd, int *prev_p, int *next_p)
 	int					pid;
 	t_file_descriptors	fds;
 
-	fds = (t_file_descriptors){get_input_fd(prev_p, cmd),
-		get_output_fd(next_p, cmd), prev_p, next_p};
+	fds = (t_file_descriptors){
+		get_input_fd(prev_p, cmd),
+		get_output_fd(next_p, cmd), 
+		prev_p, 
+		next_p
+	};
 	pid = 0;
-	if (should_run_in_child(cmd))
+	if (cmd->prev || cmd->next || !isbuiltin(cmd->args[0]))
 		pid = fork();
 	cmd->pid = pid;
 	if (pid < 0)
@@ -45,7 +49,7 @@ void	handle_command(t_command *cmd, int *prev_p, int *next_p)
 		return (close_redirections(fds));
 	if (fds.inp_fd < 0 || fds.out_fd < 0)
 	{
-		if (should_run_in_child(cmd))
+		if (cmd->prev || cmd->next || !isbuiltin(cmd->args[0]))
 			exit(1);
 		*get_exit_status() = 1;
 		return ;

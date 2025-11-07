@@ -14,10 +14,8 @@ int	main(int ac, char **av, char **envp)
 	(void)av;
     (void)envp;
 
-	register_signal_handler();
 	while (1)
 	{
-		g_signal_type = PROMPT;
 		prompt = get_prompt();
 		input = readline(prompt);
 		free(prompt);

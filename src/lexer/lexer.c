@@ -43,14 +43,8 @@ void	word_state(t_token **lexer_data, char *input, int *const i)
 	}
 	else
 	{
-		if (input[*i] == '$'){
+		while ((is_unquoted_word_char(input[*i]) || is_escaped(input, *i)) && input[*i] != '$')
 			(*i)++;
-			while (is_name_char(input[*i]))
-				(*i)++;
-		} else {
-			while ((is_unquoted_word_char(input[*i]) || is_escaped(input, *i)) && input[*i] != '$')
-				(*i)++;
-		}
 		token.type = UNQUOTED_WORD;
 		(*i)--;
 	}

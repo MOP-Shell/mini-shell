@@ -38,14 +38,12 @@ int	read_heredoc_input(char *delimiter)
 	int	pipe_fd[2];
 
 	pipe(pipe_fd);
-	g_signal_type = WAITING_HEREDOC;
 	pid = fork();
 	if (pid < 0)
 		return (-1);
 	if (pid == 0)
 	{
 		close(pipe_fd[0]);
-		g_signal_type = IN_HEREDOC;
 		heredoc_to_fd(delimiter, pipe_fd[1]);
 		exit(0);
 	}

@@ -19,17 +19,6 @@ typedef enum e_token_type
 	UNKNOWN,
 }	t_token_type;
 
-typedef enum e_signal_type
-{
-	IN_HEREDOC,
-	WAITING_HEREDOC,
-	RUNNING_COMMANDS,
-	EXECUTING_CMD_IN_CHILD,
-	PROMPT,
-}	t_signal_type;
-
-extern t_signal_type	g_signal_type;
-
 /* if 1 input, otherwise, output */
 /* 1 << 0 */
 # define INPUT 1

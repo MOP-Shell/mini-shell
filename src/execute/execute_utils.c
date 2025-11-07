@@ -10,10 +10,10 @@ int	is_path(char *str)
 	return ((str[0] == '.' && str[1] == '/') || str[0] == '/');
 }
 
-int	should_run_in_child(t_command *cmd)
-{
-	return (cmd->prev || cmd->next || !isbuiltin(cmd->args[0]));
-}
+// int	should_run_in_child(t_command *cmd)
+// {
+// 	return (cmd->prev || cmd->next || !isbuiltin(cmd->args[0]));
+// }
 
 int	is_directory(char *path)
 {

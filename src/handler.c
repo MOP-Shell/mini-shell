@@ -36,9 +36,7 @@ void	handle_input(char *input)
 		return (handle_invalid_input(lexer_data));
 	parser_data = parse(lexer_data);
 	handle_file_redirections(parser_data);
-	g_signal_type = RUNNING_COMMANDS;
 	uninit_tokens(lexer_data);
 	execute(parser_data);
 	free_command_list(parser_data);
-	g_signal_type = PROMPT;
 }
