@@ -4,6 +4,10 @@
 #include "limits.h"
 #include "../../includes/char_classification.h"
 
+#define COLOR_GREEN "\033[1;32m"
+#define COLOR_BLUE  "\033[1;34m"
+#define COLOR_RESET "\033[0m"
+
 char	*ft_str_arr_join(char **str_list, unsigned int str_count)
 {
 	unsigned int	total_len;
@@ -51,10 +55,17 @@ char *get_prompt(void)
     char *prompt;
 
     if (!path)
-        return strdup("$ ");
+        return strdup(COLOR_GREEN "$ " COLOR_RESET);
 
-    prompt = malloc(strlen(path) + 3);
-    sprintf(prompt, "%s$ ", path);
+    // Calculate total length for color codes + path + "$ " + reset + '\0'
+    prompt = malloc(strlen(COLOR_BLUE) + strlen(path) + strlen(COLOR_GREEN) + 2 + strlen(COLOR_RESET) + 1);
+    if (!prompt) {
+        free(path);
+        return NULL;
+    }
+
+    sprintf(prompt, COLOR_BLUE "%s" COLOR_GREEN "$ " COLOR_RESET, path);
+
     free(path);
     return prompt;
 }
