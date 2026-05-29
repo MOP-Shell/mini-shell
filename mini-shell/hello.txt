@@ -1,0 +1,8 @@
+Makefile
+README.md
+hell0
+hello.txt
+includes
+libft
+minishell
+src
