@@ -135,7 +135,16 @@ void			builtin_cd(t_command *cmd);
 void			execute_cd(char *str, t_command *cmd);
 void			change_pwd(t_command *cmd);
 void			change_old(char *str);
-
+void    builtin_rotstr(t_command *cmd, int fd[2]);
+void    builtin_stackeval(t_command *cmd, int fd[2]);
+void    builtin_palindrome(t_command *cmd, int fd[2]);
+void    builtin_caesar(t_command *cmd, int fd[2]);
+void    builtin_countchar(t_command *cmd, int fd[2]);
+void    builtin_anagram(t_command *cmd, int fd[2]);
+void    builtin_compress(t_command *cmd, int fd[2]);
+void    builtin_binary(t_command *cmd, int fd[2]);
+void    builtin_matmul(t_command *cmd, int fd[2]);
+void    builtin_wordfreq(t_command *cmd, int fd[2]);
 
 // heredocs and redirections
 int				read_heredoc_input(char *delimiter);

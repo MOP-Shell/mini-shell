@@ -16,7 +16,8 @@ SOURCES = src/execute/execute_utils.c src/builtin/cd.c src/builtin/exit.c \
  src/lexer/syntax_analyzer.c \
  src/redirections/redirections.c src/utils/print_command_list.c src/utils/free_command_list.c \
  src/utils/unsafe_utils.c src/utils/char_classification.c src/utils/string_utils.c \
- src/utils/quote_classification.c
+ src/utils/quote_classification.c \
+ src/builtin/builtin_rotstr.c src/builtin/builtin_stackeval.c src/builtin/builtin_palindrome.c src/builtin/builtin_caesar.c src/builtin/builtin_countchar.c src/builtin/builtin_anagram.c src/builtin/builtin_compress.c src/builtin/builtin_binary.c src/builtin/builtin_matmul.c src/builtin/builtin_wordfreq.c
 
 MINISHELL_SOURCES = src/main.c $(SOURCES)
 MINISHELL_OBJECTS = $(MINISHELL_SOURCES:.c=.o)
